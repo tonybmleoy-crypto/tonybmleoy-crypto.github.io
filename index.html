@@ -5,150 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <title>Характеристики УЗИ по КТРУ</title>
-<meta name="claude:search" content="Интерактивный прототип формы закупки: закупщик выбирает характеристики аппарата УЗИ по позиции КТРУ и сразу видит, сколько моделей и производителей подходит под требования. Светлый интерфейс в стиле B2B-кабинета с навигацией по разделам, чипами значений, живым счётчиком и экраном проверки описания. Похоже на фильтры интернет-магазина, применённые к госзакупкам.">
+<meta name="claude:search" content="Интерактивный прототип формы закупки: закупщик выбирает характеристики аппарата УЗИ по позиции КТРУ и сразу видит, сколько моделей и производителей подходит под требования. Светлый интерфейс B2B-кабинета с разделами, чипами значений, живым счётчиком, отдельной страницей проверки описания и экраном успеха.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: спокойный рабочий кабинет, как у хорошего B2B-сервиса
+/* VOICE: спокойный рабочий кабинет, по макетам на Lab UI
    IDEA: фильтр интернет-магазина, который показывает последствия каждого требования
-   PICTURE: сама форма и живой счётчик моделей справа
-   COLOUR and TYPE: белые карточки на светло-сером, синий акцент, статусы зелёный/оранжевый/красный; Geist
-   LAYOUT: разделы слева, форма в центре, итог справа; на телефоне итог сверху */
-:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#101012;--ink2:rgb(60 60 67/.72);--mute:rgb(60 60 67/.52);--line:rgb(120 120 128/.16);--soft:#f7f8fa;--acc:#007aff;--accs:rgb(0 122 255/.12);--ok:#34c759;--warn:#ffa100;--warns:rgb(255 161 0/.06);--warnb:rgb(255 161 0/.2);--bad:#ff3b30;--r:24px}
-:root,:root[data-theme]{color-scheme:light}
+   PICTURE: сама форма и счётчик моделей справа
+   COLOUR and TYPE: токены Lab UI (светлая тема), Geist
+   LAYOUT: разделы, форма, итог; проверка и успех отдельными страницами */
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#101012;--ink2:rgb(60 60 67/.72);--mute:rgb(60 60 67/.52);--line:rgb(120 120 128/.16);--soft:#f7f8fa;--acc:#007aff;--accs:rgb(0 122 255/.12);--acct:rgb(0 122 255/.04);--ok:#34c759;--warn:#ffa100;--warns:rgb(255 161 0/.06);--warnb:rgb(255 161 0/.24);--bad:#ff3b30;--r:24px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .card{background:var(--card);border-radius:var(--r);padding:24px}
 h2{font-size:20px;font-weight:600;margin:0 0 6px;line-height:1.3}
-.mute{color:var(--mute)}
+.sec{color:var(--ink2)}.mute{color:var(--mute)}
+.btn{min-height:48px;padding:12px 20px;border-radius:16px;border:1px solid transparent;background:none;font-weight:500;color:var(--acc)}
+.btn.sm{min-height:40px;padding:8px 14px;border-radius:12px;font-size:15px}
+.btn.p{background:var(--acc);color:#fff}.btn.p:disabled{opacity:.4;cursor:default}
+.btn.t{background:var(--accs);color:var(--acc)}
+.btn.b{border-color:var(--line);color:var(--ink)}
+.btn.w{width:100%}
+::view-transition-group(*){animation-duration:.28s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
 .top{background:var(--card);padding:18px max(4vw,16px) 20px;border-bottom:1px solid var(--line)}
-.crumbs{font-size:13px;color:var(--mute)}
-.top h1{font-size:clamp(22px,2.6vw,32px);font-weight:500;line-height:1.15;margin:8px 0 12px;text-wrap:balance}
+.crumbs{font-size:14px;color:var(--mute)}
+.top h1{font-size:clamp(24px,2.6vw,32px);font-weight:500;line-height:1.15;margin:8px 0 10px;text-wrap:balance}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
-.tag.w{background:var(--warns);color:var(--warn)}
+.tag{font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:rgb(120 120 128/.08);color:var(--ink2);white-space:nowrap}
+.tag.w{background:rgb(255 161 0/.12);color:#a36700}
 </style>
-<header class="top">
-  <div class="crumbs">Извещение № 2026-0418 (черновик) › Объект закупки › Позиция 1 из 1</div>
-  <h1>Система ультразвуковой визуализации универсальная, с питанием от сети</h1>
-  <div class="tags"><span class="tag">КТРУ 26.60.12.132-00000036</span><span class="tag">ОКПД2 26.60.12.132</span><span class="tag w">Ограничение допуска по ПП №1875</span><span class="tag">17 обязательных и 120+ необязательных</span></div>
-</header>
+<header class="top"><div class="crumbs" id="crumbs"></div><h1 id="h1"></h1><div id="hsub"></div></header>
 
 <style>
-.grid{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;gap:20px;padding:24px max(4vw,16px) 120px;max-width:1440px;margin:auto;align-items:start}
+.grid{display:grid;grid-template-columns:272px minmax(0,1fr) 352px;gap:20px;padding:24px max(4vw,16px) 120px;max-width:1440px;margin:auto;align-items:start}
+.grid.two{grid-template-columns:minmax(0,1fr) 352px}
 .nav,.panel{position:sticky;top:20px;display:grid;gap:16px}
-.nav .card{padding:14px}.grid .nav{width:100%}
-.ni{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 8px;border-radius:10px;text-align:left;min-height:40px}
-.ni:hover{background:var(--soft)}.ni.cur{background:var(--accs);color:var(--acc);font-weight:500}
+.nav .card{padding:14px}
+.ni{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px 8px;border-radius:12px;text-align:left;min-height:44px}
+.ni:hover{background:var(--soft)}.ni.cur{background:rgb(0 122 255/.06);color:var(--acc);font-weight:500}
 .ni span:nth-child(2){flex:1}.ni small{color:var(--mute);font-size:12px;white-space:nowrap}
-.dot{width:18px;height:18px;flex:none;display:grid;place-items:center}
-.req{margin-top:10px;padding:10px 8px 2px;border-top:1px solid var(--line);font-size:13px}
-.bar{height:6px;border-radius:3px;background:var(--soft);margin:8px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:3px}
-@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) 320px}.nav{display:none}}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);padding-top:12px}.panel{position:static;order:-1}}
+.ico{width:20px;height:20px;flex:none;display:block}
+.req{margin-top:10px;padding:12px 8px 2px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.req span{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+@media(max-width:1120px){.grid{grid-template-columns:minmax(0,1fr) 320px}.grid .nav{display:none}.grid.two{grid-template-columns:minmax(0,1fr) 320px}}
+@media(max-width:760px){.grid,.grid.two{grid-template-columns:minmax(0,1fr);padding-top:12px}.panel{position:static}#v-edit .panel{order:-1}}
 </style>
-<main class="grid">
-  <nav class="nav" aria-label="Разделы"><div class="card" id="nav"></div></nav>
+<main class="grid" id="v-edit">
+  <nav class="nav" aria-label="Разделы"><div class="card" id="nav" style="view-transition-name:nav"></div></nav>
 
 <style>
 .form{display:grid;gap:16px}
-.lead{margin:0 0 16px;color:var(--ink2);max-width:60ch}
+.lead{margin:0 0 16px;color:var(--ink2);max-width:62ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
-.opt{display:grid;justify-items:center;gap:3px}
-.chip{min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;white-space:nowrap;transition:background .15s,border-color .15s}
+.opt{display:grid;justify-items:center;gap:4px}
+.chip{min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .chip:hover{border-color:var(--mute)}
-.chip[aria-pressed=true]{background:var(--accs);border-color:var(--acc);color:var(--acc)}
-.chip.w[aria-pressed=true]{background:var(--warns);border-color:var(--warn);color:var(--ink)}
-.cnt{font-size:12px;color:var(--mute);white-space:nowrap}.cnt.z{color:var(--mute)}.chip.z{border-style:dashed;color:var(--mute)}.chip.z[aria-pressed=true]{color:var(--acc)}.fnote{margin-top:10px;font-size:13px;color:var(--mute)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px}
-.ck{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}
-.ck input{width:18px;height:18px;accent-color:var(--acc);margin:0}
-.field{padding:16px 0;border-top:1px solid var(--line)}.field:first-of-type{border-top:0}
-.fl{font-weight:500;margin-bottom:10px}.fl small{font-weight:400;color:var(--mute);margin-left:6px}
-.warn{margin-top:12px;background:var(--warns);border:1px solid var(--warnb);border-radius:20px;padding:14px 16px;display:flex;gap:12px}
+.chip[aria-pressed=true]{background:rgb(120 120 128/.16);border-color:transparent;color:var(--ink)}
+.chip i{font-style:normal;color:var(--mute);margin-left:8px}
+.chip.z{border-style:dashed;color:var(--mute)}.chip.z[aria-pressed=true]{border-style:solid;color:var(--ink)}
+.cnt{font-size:12px;color:var(--mute);white-space:nowrap;min-height:18px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px}
+.ck{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
+.field{padding:18px 0;border-top:1px solid var(--line)}.field:first-of-type{border-top:0;padding-top:4px}
+.fl{font-weight:500;margin-bottom:10px}.fl small{font-weight:400;color:var(--mute);margin-left:8px;font-size:14px}
+.warn{margin-top:14px;background:var(--warns);border:1px solid var(--warnb);border-radius:20px;padding:16px;display:flex;gap:12px}
 .warn b{display:block;margin-bottom:4px;font-weight:600}
-.warn>svg,.chk>svg{flex:none;width:20px;height:20px;margin-top:1px}
-.btn{min-height:48px;padding:12px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:500}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.t{background:var(--accs);border-color:transparent;color:var(--acc)}
-.btn.g{border-color:transparent;background:none}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.fcard{display:grid;grid-template-columns:18px 1fr;gap:2px 10px;align-items:start;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);min-height:44px}
+.fcard{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;align-items:start;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
 .fcard:hover{border-color:var(--mute)}
-.fcard .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);margin-top:2px;display:grid;place-items:center}
-.fcard b{font-weight:600}.fcard small{grid-column:2;color:var(--ink2);font-size:13px}.fcard em{grid-column:2;font-style:normal;font-size:13px;margin-top:6px;color:var(--mute)}
-.fcard[aria-checked=true]{border-color:var(--acc);background:var(--accs)}.fcard[aria-checked=true] .rd{border-color:var(--acc)}.fcard[aria-checked=true] .rd::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.fcard.z{border-style:dashed}.fcard.z b{color:var(--mute)}
-.fcard.w[aria-checked=true]{border-color:var(--warn);background:var(--warns)}.fcard.w[aria-checked=true] .rd{border-color:var(--warn)}.fcard.w[aria-checked=true] .rd::after{background:var(--warn)}.fcard.z[aria-checked=true] b{color:var(--ink)}
+.fcard .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);margin-top:2px;display:grid;place-items:center}
+.fcard b{font-weight:600}.fcard small{grid-column:2;color:var(--ink2);font-size:14px}.fcard em{grid-column:2;font-style:normal;font-size:13px;margin-top:6px;color:var(--mute)}
+.fcard[aria-checked=true]{border-color:var(--acc);background:var(--acct)}.fcard[aria-checked=true] .rd{border-color:var(--acc)}.fcard[aria-checked=true] .rd::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.fcard.z{border-style:dashed}.fcard.z b{color:var(--mute)}.fcard.z[aria-checked=true] b{color:var(--ink)}
+.fcard.w[aria-checked=true]{border-color:var(--warn);background:var(--warns)}.fcard.w[aria-checked=true] .rd{border-color:var(--warn)}.fcard.w[aria-checked=true] .rd::after{background:var(--warn)}
+.lrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0}.lrow span{flex:1}.lrow small{color:var(--mute);white-space:nowrap;font-size:14px}
 </style>
   <section class="form">
-    <div class="card" id="s-form">
+    <div class="card" id="s-form" style="view-transition-name:sform">
       <h2>Конструктивное исполнение</h2>
       <p class="lead">Обязательная характеристика.</p>
       <div class="fcards" id="form" role="radiogroup" aria-label="Конструктивное исполнение"></div><div id="formWarn"></div>
     </div>
-    <div class="card" id="s-sens">
+    <div class="card" id="s-sens" style="view-transition-name:ssens">
       <h2>Какие датчики нужны</h2>
       <p class="lead">Отметьте нужные датчики. Неотмеченные попадут в описание со значением «Нет». У отмеченных откроются параметры.</p>
       <div class="checks" id="sens"></div>
     </div>
-    <div class="card" id="s-lin"><h2>Линейный датчик №1</h2><p class="lead" id="linLead">Под каждым значением указано, сколько моделей останется, если его выбрать.</p><div id="lin"></div></div>
-    <div class="card" id="s-other"></div>
+    <div class="card" id="s-lin" style="view-transition-name:slin"><h2>Линейный датчик №1</h2><p class="lead" id="linLead"></p><div id="lin"></div></div>
+    <div class="card" id="s-other" style="view-transition-name:sother"></div>
   </section>
 
 <style>
-.big{font-size:clamp(32px,4vw,40px);font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}
-.sub{font-size:17px;font-weight:600;margin:2px 0 10px}
+.big{font-size:32px;font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:4px}
+.sub{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:10px}
 .cnt-card{border:1.5px solid transparent;transition:border-color .2s}
 .cnt-card.w{border-color:var(--warn)}.cnt-card.b{border-color:var(--bad)}.cnt-card.o{border-color:rgb(52 199 89/.2)}
-.models{display:grid;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
-.models li{display:flex;justify-content:space-between;gap:10px;background:var(--soft);border-radius:8px;padding:9px 12px}
-.models small{color:var(--mute);white-space:nowrap}
-.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
-.chk span{flex:1}.chk small{color:var(--mute);white-space:nowrap}
-.chk button{border:0;background:none;color:var(--acc);font-weight:500;padding:0}
-.note{font-size:13px;color:var(--mute);margin:4px 2px 0}
+.why{color:var(--ink2);min-height:72px}
+.acts{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:12px}
+.models{display:grid;gap:6px;margin:14px 0 4px;padding:0;list-style:none}
+.models li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--soft);border-radius:8px;padding:10px 12px}
+.models li b{font-weight:500}.models small{color:var(--mute);font-size:13px;white-space:nowrap}
+.models li.off{background:none;border:1px dashed var(--line)}.models li.off b{color:var(--mute)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.chk span{flex:1}.chk small{color:var(--mute);white-space:nowrap;font-size:14px;padding-top:2px}
+.chk .lnk{border:0;background:none;color:var(--acc);font-weight:500;padding:0;font-size:15px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:0 4px}
 </style>
   <aside class="panel" aria-live="polite">
-    <div class="card cnt-card" id="cntCard">
-      <div class="mute" style="font-size:13px">Под требования подходят</div>
-      <div class="big" id="big">0 моделей</div>
-      <div class="sub" id="manu"></div>
-      <div id="why" style="color:var(--ink2)"></div><div class="acts" id="acts"></div>
-      <ul class="models" id="models"></ul>
-    </div>
-    <div class="card"><h2>Готовность описания</h2><div id="ready"></div></div>
-    <p class="note">Модели и производители в прототипе условные: они нужны, чтобы показать логику пересчёта.</p>
+    <div class="card cnt-card" id="cntCard" style="view-transition-name:cnt"></div>
+    <div class="card" style="view-transition-name:ready"><h2>Готовность описания</h2><div id="ready"></div></div>
+    <div class="card hint" style="view-transition-name:tmpl"><h2 style="font-size:17px">Как заполняли другие</h2><p class="sec" style="margin:4px 0 0" id="tmplText">За год эту позицию заполняли 12 больниц региона. В среднем их описаниям подходило 9 моделей от 5 производителей.</p><button class="btn b sm" style="margin-top:12px;background:var(--card)" data-act="cmp">Сравнить с моим описанием</button></div>
+    <p class="note">Модели, производители и данные других больниц в прототипе условные: они нужны, чтобы показать логику пересчёта.</p>
   </aside>
 </main>
 
 <style>
-.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;justify-content:flex-end;z-index:5}
-.foot .mute{flex:1;font-size:13px}
-.dlg{position:fixed;inset:0;background:rgb(0 0 0/.35);display:grid;place-items:center;padding:16px;z-index:10}
-.dlg[hidden]{display:none}
-.sheet{background:var(--card);border-radius:24px;width:min(720px,100%);max-height:90vh;overflow:auto;padding:28px}
-.sheet h3{font-size:26px;font-weight:500;margin:0 0 6px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;font-size:13px}
-.done{text-align:center;padding:24px 0}
+.checksList{padding:8px 24px}
+.ci{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.ci:last-child{border-bottom:0}
+.ci>div{flex:1}.ci b{display:block;font-weight:500}.ci p{margin:2px 0 0;color:var(--ink2)}
+.ci .row{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:500;font-size:14px;background:var(--soft)}
+.tbl{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
+tr:last-child td{border-bottom:0}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--ink2)}.stat b{color:var(--ink);font-weight:500}
+.hint{background:var(--acct)}
+.done{max-width:560px;margin:72px auto 120px;text-align:center;padding:48px;display:grid;justify-items:center}
+.done h2{font-size:32px;font-weight:500;margin:16px 0 8px}
+@media(max-width:600px){.ci{flex-wrap:wrap}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
 </style>
-<footer class="foot"><span class="mute" id="saved">Черновик сохраняется автоматически</span><button class="btn p" id="checkBtn">Проверить описание</button></footer>
-<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="sheet" id="sheet"></div></div>
+<main class="grid two" id="v-check" hidden>
+  <section class="form">
+    <div class="card" id="cSum"></div>
+    <div class="card checksList" id="cList"></div>
+    <div class="card" id="cPrev"></div>
+  </section>
+  <aside class="panel">
+    <div class="card" id="cTotal"></div>
+    <div class="card hint"><h2 style="font-size:17px">Зачем эта проверка</h2><p class="sec" style="margin:4px 0 0">Если описанию подходит только один производитель, на закупку чаще жалуются в ФАС и её могут отменить. Проверка находит это до публикации.</p></div>
+  </aside>
+</main>
+<main id="v-done" hidden><div class="card done" id="dCard"></div></main>
+
+<style>
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;z-index:5;view-transition-name:foot}
+.foot[hidden]{display:none}
+.foot span{flex:1;font-size:14px;color:var(--mute)}
+</style>
+<footer class="foot" id="foot"><span id="saved"></span><button class="btn p" data-act="view:check">Проверить описание</button></footer>
 
 <script>
 {
 const P=['Производитель 1','Производитель 2','Производитель 3','Производитель 4','Производитель 5','Производитель 6'];
 const C=['Россия','Россия','Корея','Китай','Япония','Россия'];
-// m: производитель, f: исполнение, s: датчики, l: линейный №1 [мин, макс, глубина, апертура, функции]
 const M=[
 ['Модель A',0,'stat',['lin1','conv1','lin2','sect1'],[3,24,160,'m','multi steril biopsy d3']],
 ['Модель B',0,'stat',['lin1','conv1'],[4,24,120,'m','multi steril biopsy']],
@@ -168,8 +188,9 @@ const M=[
 ['Модель P',2,'tab',['lin1','conv1'],[6,13,60,'s','multi']]
 ].map(([n,m,f,s,l])=>({n,m,f,s,l:l&&{min:l[0],max:l[1],depth:l[2],ap:l[3],f:l[4].split(' ')}}));
 const FORMS=[['stat','Стационарный, без отделения колёсной базы'],['lap','Лаптоп, с отделением колёсной базы'],['tab','Планшет, с отделением колёсной базы']];
+const FS={stat:'Стационарный',lap:'Лаптоп',tab:'Планшет'};
 const SENS=[['lin1','Линейный №1'],['lin2','Линейный №2'],['lin3','Линейный №3'],['conv1','Конвексный №1'],['conv2','Конвексный №2'],['micro1','Микроконвексный №1'],['micro2','Микроконвексный №2'],['sect1','Секторный фазированный №1'],['sect2','Секторный фазированный №2'],['sect3','Секторный фазированный №3'],['tee1','Чреспищеводный №1'],['tee2','Чреспищеводный №2'],['add1','Дополнительный №1'],['add2','Дополнительный №2'],['add3','Дополнительный №3'],['add4','Дополнительный №4']];
-const SN=Object.fromEntries(SENS);const FS={stat:'Стационарный',lap:'Лаптоп',tab:'Планшет'};let hist=[];
+const SN=Object.fromEntries(SENS);
 const AP={s:'≤ 27',m:'27–46',l:'≥ 46'};
 const FIELDS=[
  {k:'min',t:'Минимальная частота сканирования',u:'МГц',o:[2,4,6,8,10,12],fmt:v=>'≤ '+v,ok:(m,v)=>m<=v,weak:(o,v)=>o.filter(x=>x>v)},
@@ -178,19 +199,21 @@ const FIELDS=[
  {k:'ap',t:'Апертура',u:'мм',o:['s','m','l'],fmt:v=>AP[v],ok:(m,v)=>m===v,weak:()=>[]}];
 const FEAT=[['multi','Мультичастотная технология'],['steril','Возможность стерилизации'],['d3','Режим 3D'],['d4','Режим 4D'],['biopsy','Биопсийная насадка'],['matrix','Матричная технология'],['mono','Монокристальная технология']];
 const FN=Object.fromEntries(FEAT);
-let S={form:'stat',sens:{lin1:true,conv1:true},lin:{min:4,max:24,depth:120,ap:null},feat:['multi','steril','biopsy']};
+let S={form:'stat',sens:{lin1:true,conv1:true},lin:{min:4,max:24,depth:120,ap:null},feat:['multi','steril','biopsy'],keepSens:false,keepComp:false};
+let hist=[],view='edit',showOff=false,showAll=false;
 const clone=s=>JSON.parse(JSON.stringify(s));
-const fits=(m,s)=>{if(m.f!==s.form)return false;for(const k in s.sens)if(s.sens[k]&&!m.s.includes(k))return false;
- if(s.sens.lin1){if(!m.l)return false;for(const F of FIELDS){const v=s.lin[F.k];if(v!=null&&!F.ok(m.l[F.k],v))return false}if(!s.feat.every(f=>m.l.f.includes(f)))return false}return true};
-const match=s=>M.filter(m=>fits(m,s));
+const why=(m,s)=>{if(m.f!==s.form)return FS[m.f];for(const k in s.sens)if(s.sens[k]&&!m.s.includes(k))return 'нет датчика «'+SN[k]+'»';
+ if(s.sens.lin1){if(!m.l)return 'нет линейного датчика';for(const F of FIELDS){const v=s.lin[F.k];if(v!=null&&!F.ok(m.l[F.k],v))return F.t.replace(' сканирования','').toLowerCase()+' '+(F.k==='ap'?AP[m.l.ap]:m.l[F.k])+' '+F.u}const f=s.feat.find(f=>!m.l.f.includes(f));if(f)return 'нет: '+FN[f].toLowerCase()}return null};
+const match=s=>M.filter(m=>!why(m,s));
 const manuOf=l=>new Set(l.map(m=>m.m)).size;
 const plural=(n,a,b,c)=>{const d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>=2&&d<=4&&(h<12||h>14)?b:c)};
+const models=n=>plural(n,'модель','модели','моделей');
+const fromManu=n=>'от '+plural(n,'производителя','производителей','производителей');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ICON={ok:'<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="var(--ok)"/><path d="M5.2 9.3l2.4 2.4 5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- bad:'<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="var(--bad)"/><path d="M9 4.8v5.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#fff"/></svg>',
- warn:'<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="var(--warn)"/><path d="M9 4.8v5.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#fff"/></svg>',
- todo:'<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="var(--line)"/></svg>'};
-// Что сильнее всего сузило выбор
+const icon=(k,s=20)=>{const c={ok:'var(--ok)',bad:'var(--bad)',warn:'var(--warn)'}[k];
+ return '<svg class="ico" style="width:'+s+'px;height:'+s+'px" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="'+c+'"/>'+(k==='ok'?'<path d="M5.8 10.3l2.7 2.7 5.6-5.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M10 5.2v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.3" fill="#fff"/>')+'</svg>'};
+const dot=k=>'<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="'+(k==='cur'?'var(--acc)':'rgb(120 120 128/.24)')+'"/></svg>';
+const $=id=>document.getElementById(id);
 function culprit(){const base=match(S).length;let best=null;
  const tryIt=(label,mut,where)=>{const s=clone(S);mut(s);const g=match(s).length-base;if(g>0&&(!best||g>best.g))best={label,g,where}};
  if(S.sens.lin1){for(const F of FIELDS)if(S.lin[F.k]!=null)tryIt('«'+F.fmt(S.lin[F.k])+' '+F.u+'» у параметра «'+F.t.toLowerCase()+'»',s=>s.lin[F.k]=null,F.k);
@@ -200,79 +223,106 @@ function culprit(){const base=match(S).length;let best=null;
  return best}
 function fix(where){if(!where)return null;
  if(where.startsWith('f:')){const f=where.slice(2);return{text:'Не требовать «'+FN[f]+'»',run:()=>{S.feat=S.feat.filter(x=>x!==f)}}}
- if(where.startsWith('s:'))return null;
+ if(where.startsWith('s:')){const k=where.slice(2);return{text:'Убрать датчик «'+SN[k]+'»',run:()=>{S.sens[k]=false}}}
  if(where.startsWith('form:')){const k=where.slice(5);return{text:'Выбрать «'+FS[k]+'»',run:()=>{S.form=k}}}
  const F=FIELDS.find(x=>x.k===where);for(const v of F.weak(F.o,S.lin[F.k])){const s=clone(S);s.lin[F.k]=v;if(manuOf(match(s))>=2)return{text:'Ослабить до '+F.fmt(v)+' '+F.u,run:()=>{S.lin[F.k]=v}}}
- return{text:'Не указывать',run:()=>{S.lin[F.k]=null}}}
-const $=id=>document.getElementById(id);
-function chip(label,pressed,count,act,warn){return '<div class="opt"><button class="chip'+(warn?' w':'')+(count===0?' z':'')+'" aria-pressed="'+pressed+'" data-act="'+act+'">'+esc(label)+'</button>'+(count==null?'':'<span class="cnt'+(count===0?' z':'')+'">'+(count===0?'нет моделей':plural(count,'модель','модели','моделей'))+'</span>')+'</div>'}
-let shown=0,raf=0;
-function animate(to){cancelAnimationFrame(raf);const from=shown,t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const step=t=>{const k=reduce?1:Math.min(1,(t-t0)/450),v=Math.round(from+(to-from)*(1-(1-k)**3));$('big').textContent=plural(v,'модель','модели','моделей');shown=v;if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
-function checks(list,man){const out=[['ok','Обязательные характеристики','17 из 17',null]];
- for(const [k,n] of SENS)if(S.sens[k]&&k!=='lin1')out.push(['bad','Датчик «'+n+'»: параметры не заданы',null,'Добавить']);
- out.push(man>=2?['ok','Конкуренция: '+plural(man,'производитель','производителя','производителей'),null,null]:man===1?['warn','Конкуренция: 1 производитель',null,'Исправить']:['bad','Не подходит ни одна модель',null,'Исправить']);
- out.push(['ok','Доп. характеристики без обоснования','нет',null]);return out}
-function render(){const list=match(S),man=manuOf(list),cul=list.length&&man<2||!list.length?culprit():null;
- // форма
+ return{text:'Снять «'+F.fmt(S.lin[F.k])+' '+F.u+'»',run:()=>{S.lin[F.k]=null}}}
+const resetOpt={text:'Снять необязательные требования',run:()=>{for(const F of FIELDS)S.lin[F.k]=null;S.feat=[]}};
+function state(){const list=match(S),man=manuOf(list);const cul=(!list.length||man<2)?culprit():null;
+ let fx=cul?fix(cul.where):null;if(!fx&&!list.length){const keep=S;S=clone(S);resetOpt.run();const ok=match(S).length>0;S=keep;if(ok)fx=resetOpt}
+ return {list,man,cul,fx}}
+function chip(label,pressed,count,act){return '<div class="opt"><button class="chip'+(count===0&&!pressed?' z':'')+'" aria-pressed="'+pressed+'" data-act="'+act+'">'+esc(label)+(pressed&&!/:null$/.test(act)?'<i aria-hidden="true">×</i>':'')+'</button><span class="cnt">'+(count==null?'&nbsp;':count===0?'нет моделей':models(count))+'</span></div>'}
+const otherSens=()=>SENS.filter(([k])=>S.sens[k]&&k!=='lin1');
+function checks(st){const {list,man}=st,o=otherSens(),out=[];
+ out.push({k:'ok',t:'Обязательные характеристики',v:'17 из 17',d:'Заполнены все 17: конструктивное исполнение и 16 датчиков.'});
+ if(o.length&&!S.keepSens)out.push({k:'warn',t:o.length===1?o[0][1].replace(/^(\S+(?: \S+)?) (№\d)$/,(m,a,b)=>a+' датчик '+b)+': нет параметров':plural(o.length,'датчик','датчика','датчиков')+' без параметров',a:'Показать',go:'s-other',d:(o.length===1?'Датчик выбран, но параметры не заданы.':'Датчики выбраны, но параметры не заданы: '+o.map(x=>x[1]).join(', ')+'.')+' В извещении будет только требование наличия датчика.',fixLbl:'Заполнить параметры',keep:'sens'});
+ if(o.length&&S.keepSens)out.push({k:'ok',t:'Датчики без параметров',v:'оставлено',d:'Решили оставить только требование наличия датчика.'});
+ if(!list.length)out.push({k:'bad',t:'Не подходит ни одна модель',a:'Исправить',go:'fix',d:'Под требования не подходит ни один аппарат, закупка не состоится. Ослабьте одно из требований.',fixLbl:'Вернуться и исправить'});
+ else if(man<2&&!S.keepComp)out.push({k:'warn',t:'Конкуренция: 1 производитель',a:'Исправить',go:'fix',d:'Подходят '+models(list.length)+' одного производителя. На такие закупки часто жалуются в ФАС.',fixLbl:'Исправить',keep:'comp'});
+ else out.push({k:'ok',t:'Конкуренция: '+plural(man,'производитель','производителя','производителей'),v:'',d:man<2?'Решили оставить одного производителя, понадобится обоснование.':'Подходят '+models(list.length)+' '+fromManu(man)+'.'});
+ out.push({k:'ok',t:'Доп. характеристики без обоснования',v:'нет',d:'Не добавлены, поэтому обоснование не нужно.'});
+ return out}
+const NB=/(^|[\s(«])(в|к|с|у|и|о|а|не|ни|по|на|из|от|до|за|без|для|под|при|что|как|это|все|нет)\s+/gi;
+function typo(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue;if(!/\s/.test(t))continue;
+ const r=t.replace(NB,(m,a,b)=>a+b+' ').replace(NB,(m,a,b)=>a+b+' ').replace(/\s(№|—|–)/g,' $1').replace(/(\d)\s(?=[а-яА-Я%₽])/g,'$1 ').replace(/(≤|≥)\s/g,'$1 ');if(r!==t)n.nodeValue=r}}
+let shown=null,raf=0;
+function animate(to){cancelAnimationFrame(raf);if(shown==null)shown=to;const from=shown,t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=t=>{const k=reduce?1:Math.min(1,(t-t0)/420),v=Math.round(from+(to-from)*(1-(1-k)**3));const e=$('big');if(e)e.textContent=models(v);shown=v;if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function header(){const h=view==='edit'?['Извещение № 2026-0418 (черновик) › Объект закупки › Позиция 1 из 1','Система ультразвуковой визуализации универсальная, с питанием от сети']:view==='check'?['Извещение № 2026-0418 (черновик) › Позиция 1 › Проверка описания','Проверка описания']:['Извещение № 2026-0418 (черновик) › Позиция 1','Система ультразвуковой визуализации универсальная, с питанием от сети'];
+ $('crumbs').textContent=h[0];$('h1').textContent=h[1];
+ $('hsub').innerHTML=view==='check'?'<div class="sec">КТРУ 26.60.12.132-00000036: система ультразвуковой визуализации универсальная, с питанием от сети</div>':view==='edit'?'<div class="tags"><span class="tag">КТРУ 26.60.12.132-00000036</span><span class="tag">ОКПД2 26.60.12.132</span><span class="tag w">Ограничение допуска по ПП №1875</span><span class="tag">17 обязательных и 120+ необязательных</span></div>':''}
+function warnBox(st){const {list,cul,fx}=st;let after=null;if(fx){const keep=S;S=clone(S);fx.run();after=match(S);S=keep}
+ return '<div class="warn">'+icon('warn')+'<div style="flex:1"><b>'+(list.length?'Осталось '+models(list.length)+' одного производителя':'Не подходит ни одна модель')+'</b><div class="sec">'+(list.length?'На закупки под одного производителя часто жалуются в ФАС, и их отменяют.':'Сильнее всего ограничивает '+esc(cul.label)+'.')+(after&&after.length?' После исправления подойдут '+models(after.length)+' '+fromManu(manuOf(after))+'.':'')+'</div><div class="row">'+(fx?'<button class="btn t sm" data-act="fix">'+esc(fx.text)+'</button>':'')+(list.length?'<button class="btn sm" data-act="keepComp">Оставить и обосновать</button>':'')+'</div></div></div>'}
+function renderEdit(){const st=state(),{list,man,cul,fx}=st;
  $('form').innerHTML=FORMS.map(([k,l])=>{const s=clone(S);s.form=k;const n=match(s).length,on=S.form===k,w=on&&cul&&cul.where.startsWith('form:');const [a,b]=l.split(', ');
-  return '<button class="fcard'+(n===0?' z':'')+(w?' w':'')+'" role="radio" aria-checked="'+on+'" data-act="form:'+k+'"><span class="rd"></span><b>'+esc(a)+'</b><small>'+esc(b)+'</small><em>'+(n?plural(n,'модель','модели','моделей'):'Нет моделей')+'</em></button>'}).join('');
- $('formWarn').innerHTML=cul&&cul.where.startsWith('form:')?warnBox(list,man,cul):'';
- let anyZ=false;const note=F=>{if(cul&&cul.where!==F)anyZ=true;return ''};
+  return '<button class="fcard'+(n===0?' z':'')+(w?' w':'')+'" role="radio" aria-checked="'+on+'" data-act="form:'+k+'"><span class="rd"></span><b>'+esc(a)+'</b><small>'+esc(b)+'</small><em>'+(n?models(n):'Нет моделей')+'</em></button>'}).join('');
+ $('formWarn').innerHTML=cul&&cul.where.startsWith('form:')&&!S.keepComp?warnBox(st):'';
  $('sens').innerHTML=SENS.map(([k,l])=>'<label class="ck"><input type="checkbox" data-sens="'+k+'"'+(S.sens[k]?' checked':'')+'>'+esc(l)+'</label>').join('');
- // линейный датчик
- $('s-lin').hidden=!S.sens.lin1;
+ $('s-lin').hidden=!S.sens.lin1;let blocked=false;const showW=!S.keepComp||!list.length;
  if(S.sens.lin1){$('lin').innerHTML=FIELDS.map(F=>{const cur=S.lin[F.k];const opts=[[null,'Не указывать']].concat(F.o.map(v=>[v,F.fmt(v)]));
-  const warnHere=cul&&cul.where===F.k;const cs=opts.map(([v])=>{const s=clone(S);s.lin[F.k]=v;return match(s).length});const z=cs.every(c=>c===0);
-  return '<div class="field"><div class="fl">'+F.t+', '+F.u+'<small>необязательная</small></div><div class="chips">'+opts.map(([v,l],i)=>chip(l,cur===v,z?null:cs[i],'lin:'+F.k+':'+v,warnHere&&cur===v)).join('')+'</div>'+(z?note(F.k):'')+(warnHere?warnBox(list,man,cul):'')+'</div>'}).join('')+
-  (()=>{const fc=FEAT.map(([k])=>{if(S.feat.includes(k))return null;const s=clone(S);s.feat=S.feat.concat(k);return match(s).length});const z=!list.length&&fc.every(c=>c===null||c===0);
-  return '<div class="field"><div class="fl">Возможности датчика<small>отметьте, что требуется</small></div><div class="chips">'+FEAT.map(([k,l],i)=>{const on=S.feat.includes(k);return chip(l,on,z?null:fc[i],'feat:'+k,cul&&cul.where==='f:'+k)}).join('')+'</div>'+(z&&!(cul&&cul.where.startsWith('f:'))?note('feat'):'')})()+(cul&&cul.where&&cul.where.startsWith('f:')?warnBox(list,man,cul):'')+'</div>'}
- $('linLead').textContent=anyZ?'Сейчас модели отсекает '+cul.label+', поэтому значения ниже их не вернут. Числа появятся, когда это будет исправлено.':'Под каждым значением указано, сколько моделей останется, если его выбрать.';$('linLead').style.color=anyZ?'var(--warn)':'';
- const other=SENS.filter(([k])=>S.sens[k]&&k!=='lin1');
- $('s-other').hidden=!other.length;
- $('s-other').innerHTML='<h2>Другие выбранные датчики</h2><p class="lead">В прототипе параметры заданы только для линейного датчика №1. Для остальных в описание попадёт только требование наличия датчика.</p>'+other.map(([k,l])=>'<div class="chk">'+ICON.bad+'<span>'+esc(l)+'</span><small>параметры не заданы</small></div>').join('');
- // итог
+  const here=cul&&cul.where===F.k&&showW;const cs=opts.map(([v])=>{const s=clone(S);s.lin[F.k]=v;return match(s).length});const z=cs.every(c=>c===0);if(z&&!here)blocked=true;
+  return '<div class="field"><div class="fl">'+F.t+', '+F.u+'<small>необязательная</small></div><div class="chips">'+opts.map(([v,l],i)=>chip(l,cur===v,z?null:cs[i],'lin:'+F.k+':'+v,here&&cur===v)).join('')+'</div>'+(here?warnBox(st):'')+'</div>'}).join('')+
+  (()=>{const fc=FEAT.map(([k])=>{if(S.feat.includes(k))return null;const s=clone(S);s.feat=S.feat.concat(k);return match(s).length});const z=!list.length&&fc.every(c=>!c);const here=cul&&cul.where.startsWith('f:')&&showW;
+  return '<div class="field"><div class="fl">Возможности датчика<small>отметьте, что требуется</small></div><div class="chips">'+FEAT.map(([k,l],i)=>chip(l,S.feat.includes(k),z?null:fc[i],'feat:'+k,here&&cul.where==='f:'+k)).join('')+'</div>'+(here?warnBox(st):'')+'</div>'})()}
+ $('linLead').textContent=blocked&&cul?'Сейчас модели отсекает '+cul.label+', поэтому значения ниже их не вернут.':'Под каждым значением указано, сколько моделей останется, если его выбрать.';
+ $('linLead').style.color=blocked&&cul?'#a36700':'';
+ const o=otherSens();$('s-other').hidden=!o.length;
+ $('s-other').innerHTML='<h2>Другие выбранные датчики</h2><p class="lead">В прототипе параметры заданы только для линейного датчика №1. Для остальных в описание попадёт только требование наличия датчика.</p>'+o.map(([k,l])=>'<div class="lrow">'+icon('warn')+'<span>'+esc(l)+'</span><small>нет параметров</small></div>').join('');
+ const off=M.filter(m=>why(m,S));
+ $('cntCard').className='card cnt-card '+(!list.length?'b':man<2&&!S.keepComp?'w':'o');
+ $('cntCard').innerHTML='<div class="mute" style="font-size:14px">Под требования подходят</div><div class="big" id="big">'+models(shown==null?list.length:shown)+'</div><div class="sub">'+(list.length?fromManu(man):'Ни одна модель не подходит')+'</div>'+
+  '<div class="why">'+(!list.length?(cul?'Сильнее всего ограничивает '+esc(cul.label)+'.':'Не подходит сочетание требований. Отмените последнее изменение или снимите необязательные требования.'):man<2?(S.keepComp?'Решили оставить одного производителя. При формировании понадобится обоснование.':'Лучше, чтобы подходили модели хотя бы 2 производителей. Сильнее всего ограничивает '+esc(cul?cul.label:'')+'.'):'Описанию подходят модели нескольких производителей. Его можно формировать.')+'</div>'+
+  (((fx&&(!list.length||(cul&&cul.where.startsWith('s:'))))||(!list.length&&hist.length))?'<div class="acts">'+(fx&&(!list.length||(cul&&cul.where.startsWith('s:')))?'<button class="btn t sm" data-act="fix">'+esc(fx.text)+'</button>':'')+(!list.length&&hist.length?'<button class="btn sm" data-act="undo">Отменить последнее изменение</button>':'')+'</div>':'')+
+  (list.length?'<ul class="models">'+list.slice(0,3).map(m=>'<li><b>'+esc(m.n)+'</b><small>'+esc(P[m.m])+', '+esc(C[m.m])+'</small></li>').join('')+(list.length>3?'<li class="mute" style="background:none;padding:2px 12px">и ещё '+models(list.length-3)+'</li>':'')+'</ul>':'')+
+  (showOff&&off.length?'<ul class="models">'+off.slice(0,8).map(m=>'<li class="off"><b>'+esc(m.n)+'</b><small>'+esc(why(m,S))+'</small></li>').join('')+'</ul>':'')+
+  (off.length?'<button class="btn sm" style="padding-left:0;margin-top:6px" data-act="toggleOff">'+(showOff?'Скрыть отсеянные':'Показать отсеянные ('+off.length+')')+'</button>':'');
  animate(list.length);
- $('manu').textContent=list.length?'от '+plural(man,'производителя','производителей','производителей').replace(/^1 производителей$/,'1 производителя'):'Требования слишком строгие';
- const card=$('cntCard');card.className='card cnt-card '+(!list.length?'b':man<2?'w':'o');
- $('why').textContent=!list.length?'Ни одна модель не подходит. '+(cul?'Сильнее всего ограничивает '+cul.label+'.':''):man<2?'Лучше, чтобы подходили модели хотя бы 2 производителей. '+(cul?'Сильнее всего ограничивает '+cul.label+'.':''):'Описанию подходят модели нескольких производителей. Его можно формировать.';
- const f0=cul&&(!list.length||man<2)?fix(cul.where):null;
- $('acts').innerHTML=(f0?'<button class="btn t" data-act="fix">'+esc(f0.text)+'</button>':'')+(hist.length&&!list.length?'<button class="btn g" data-act="undo">Вернуть, как было</button>':'');
- $('models').innerHTML=list.slice(0,5).map(m=>'<li>'+esc(m.n)+'<small>'+esc(P[m.m])+', '+esc(C[m.m])+'</small></li>').join('')+(list.length>5?'<li class="mute">и ещё '+plural(list.length-5,'модель','модели','моделей')+'</li>':'');
- $('ready').innerHTML=checks(list,man).map(([i,t,v,a])=>'<div class="chk">'+ICON[i]+'<span>'+esc(t)+'</span>'+(a?'<button data-act="'+(i==='bad'&&t.startsWith('Датчик')?'go:s-other':'go:fix')+'">'+a+'</button>':'<small>'+(v||'')+'</small>')+'</div>').join('');
- // навигация
+ $('ready').innerHTML=checks(st).map(c=>'<div class="chk">'+icon(c.k)+'<span>'+esc(c.t)+'</span>'+(c.a&&c.k!=='ok'?'<button class="lnk" data-act="go:'+c.go+'">'+c.a+'</button>':'<small>'+esc(c.v||'')+'</small>')+'</div>').join('');
  const linCount=FIELDS.filter(F=>S.lin[F.k]!=null).length+S.feat.length;
- const nav=[['s-form','Исполнение','ok','1 из 1'],['s-sens','Состав датчиков','ok','16 из 16'],['s-lin','Линейный датчик №1',S.sens.lin1?(man<2?'warn':'todo'):'todo',S.sens.lin1?'указано '+linCount:'не нужен']];
- if(other.length)nav.push(['s-other','Другие датчики','bad',other.length+' без параметров']);
- $('nav').innerHTML=nav.map(([id,l,st,c])=>'<button class="ni" data-act="go:'+id+'"><span class="dot">'+ICON[st]+'</span><span>'+l+'</span><small>'+c+'</small></button>').join('')+'<div class="req">Обязательные: 17 из 17<div class="bar"><i style="width:100%"></i></div><span class="mute" style="font-size:12px">Каждая необязательная характеристика сужает круг поставщиков.</span></div>';
- $('saved').textContent='Черновик сохранён в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-}
-function warnBox(list,man,cul){const f=fix(cul.where);const after=f?(()=>{const keep=clone(S);f.run();const l=match(S);S=keep;return l})():null;
- return '<div class="warn">'+ICON.warn+'<div><b>'+(list.length?'Осталось '+plural(list.length,'модель','модели','моделей')+' одного производителя':'Не подходит ни одна модель')+'</b>'+(list.length?'На закупки под одного производителя часто жалуются в ФАС, и их отменяют.':'Сильнее всего ограничивает '+esc(cul.label)+'.')+(after?' После исправления подойдут '+plural(after.length,'модель','модели','моделей')+' от '+plural(manuOf(after),'производителя','производителей','производителей').replace(/^1 производителей$/,'1 производителя')+'.':'')+'<div class="row">'+(f?'<button class="btn t" data-act="fix">'+esc(f.text)+'</button>':'')+(list.length?'<button class="btn g" data-act="keep">Оставить и обосновать</button>':'')+'</div></div></div>'}
-let kept=false;
-function openCheck(){const list=match(S),man=manuOf(list),ch=checks(list,man);const bad=ch.filter(c=>c[0]!=='ok').length;
- const rows=[['Конструктивное исполнение',FORMS.find(f=>f[0]===S.form)[1],'—','Обязательная']].concat(SENS.filter(([k])=>S.sens[k]).map(([k,l])=>['Датчик '+l.toLowerCase(),'Да','—','Обязательная'])).concat([['Остальные датчики ('+SENS.filter(([k])=>!S.sens[k]).length+')','Нет','—','Обязательная']]);
- if(S.sens.lin1){for(const F of FIELDS)if(S.lin[F.k]!=null)rows.push([F.t+' (линейный №1)',F.fmt(S.lin[F.k]),F.u,'Необязательная']);for(const f of S.feat)rows.push([FN[f]+' (линейный №1)','Да','—','Необязательная'])}
- $('sheet').innerHTML='<h3 id="dlgT">Проверка описания</h3><p class="mute">'+(bad?'Описание можно сформировать, но '+plural(bad,'пункт стоит','пункта стоит','пунктов стоит')+' проверить.':'Всё заполнено, замечаний нет.')+'</p>'+ch.map(([i,t,v])=>'<div class="chk">'+ICON[i]+'<span>'+esc(t)+'</span><small>'+(v||'')+'</small></div>').join('')+
- '<h2 style="margin-top:20px">Так характеристики попадут в извещение</h2><table class="stack"><thead><tr><th>Характеристика</th><th>Значение</th><th>Ед. изм.</th><th>Тип</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><div class="row" style="margin-top:20px"><button class="btn p" data-act="make">Сформировать описание</button><button class="btn" data-act="close">Вернуться к заполнению</button></div>';
- $('dlg').hidden=false;$('sheet').scrollTop=0;const h=$('dlgT');h.tabIndex=-1;h.focus()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target===$('dlg'))$('dlg').hidden=true;return}
- const [a,x,y]=b.dataset.act.split(':');
- if(['form','lin','feat','fix'].includes(a))hist.push(clone(S));
- if(a==='undo'){if(hist.length)S=hist.pop();render();return}
- if(a==='form')S.form=x;
- else if(a==='lin')S.lin[x]=y==='null'?null:(x==='ap'?y:+y);
- else if(a==='feat')S.feat=S.feat.includes(x)?S.feat.filter(f=>f!==x):S.feat.concat(x);
- else if(a==='fix'){const c=culprit();const f=c&&fix(c.where);if(f)f.run()}
- else if(a==='keep'){kept=true;b.closest('.warn').querySelector('b').textContent='Понадобится обоснование: почему подходит один производитель';return}
- else if(a==='go'){if(y==='fix'||x==='fix'){const w=document.querySelector('.warn')||$('s-lin');w.scrollIntoView({behavior:'smooth',block:'center'})}else $(x).scrollIntoView({behavior:'smooth',block:'start'});return}
- else if(a==='close'){$('dlg').hidden=true;return}
- else if(a==='make'){$('sheet').innerHTML='<div class="done">'+ICON.ok.replace(/18/g,'56').replace('viewBox="0 0 56 56"','viewBox="0 0 18 18"')+'<h3 style="margin-top:12px">Описание сформировано</h3><p class="mute">Характеристики добавлены в извещение № 2026-0418. Описание можно изменить до публикации.</p><div class="row" style="justify-content:center"><button class="btn" data-act="close">Вернуться к позиции</button></div></div>';return}
- render()});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sens;if(k){hist.push(clone(S));S.sens[k]=e.target.checked;render()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').hidden=true});
-$('checkBtn').addEventListener('click',openCheck);
-render();
+ const sensName=l=>l.replace(/^(\S+(?: \S+)?) (№\d)$/,(m,a,b)=>a+' датчик '+b);
+ const linIc=!S.sens.lin1?dot():!list.length?icon('bad'):man<2&&!S.keepComp?icon('warn'):dot();
+ const nav=[['s-form','Исполнение',icon('ok'),'1 из 1'],['s-sens','Состав датчиков',icon('ok'),'16 из 16'],['','Экран и управление',dot(),'3 из 6'],['','Программы и расчёты',dot(),'0 из 2'],['s-lin','Линейный датчик №1',linIc,S.sens.lin1?'указано '+linCount:'не нужен','cur']];
+ if(o.length<=2)for(const [k,l] of o)nav.push(['s-other',sensName(l),S.keepSens?icon('ok'):icon('warn'),'0 из 10']);else nav.push(['s-other','Другие датчики',S.keepSens?icon('ok'):icon('warn'),o.length+' без параметров']);
+ nav.push(['','Сервисные функции',dot(),'2 из 7'],['','Доп. характеристики',dot(),'0']);
+ $('nav').innerHTML=nav.map(([id,l,ic,c,cur])=>'<button class="ni'+(cur?' cur':'')+'" data-act="go:'+(id||'top')+'">'+ic+'<span>'+l+'</span><small>'+c+'</small></button>').join('')+'<div class="req">Обязательные: 17 из 17<div class="bar"><i style="width:100%"></i></div><span>Каждая необязательная характеристика сужает круг поставщиков.</span></div>';
+ $('saved').textContent='Черновик сохранён в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function rows(){const r=[['Конструктивное исполнение',FORMS.find(f=>f[0]===S.form)[1],'—','Обязательная']].concat(SENS.filter(([k])=>S.sens[k]).map(([k,l])=>['Датчик '+l.toLowerCase(),'Да','—','Обязательная'])).concat([['Остальные датчики ('+SENS.filter(([k])=>!S.sens[k]).length+')','Нет','—','Обязательная']]);
+ if(S.sens.lin1){for(const F of FIELDS)if(S.lin[F.k]!=null)r.push([F.t+' (линейный №1)',F.fmt(S.lin[F.k]),F.u,'Необязательная']);for(const f of S.feat)r.push([FN[f]+' (линейный №1)','Да','—','Необязательная'])}return r}
+function renderCheck(){const st=state(),{list,man}=st,ch=checks(st);const issues=ch.filter(c=>c.k!=='ok').length,bad=ch.some(c=>c.k==='bad');
+ const extra=[{k:'ok',t:'Ограничение допуска по ПП №1875',d:'Позиция есть в перечне, ограничение попадёт в извещение автоматически.'},{k:'ok',t:'Значения и единицы измерения',d:'Все значения выбраны из справочника КТРУ, свободного текста нет.'}];
+ const all=ch.filter(c=>c.k!=='ok').concat(ch.filter(c=>c.k==='ok')).concat(extra);
+ $('cSum').innerHTML='<div style="display:flex;gap:12px;align-items:flex-start">'+icon(bad?'bad':issues?'warn':'ok',24)+'<div><h2 style="margin:0 0 4px">'+(bad?'Описание пока нельзя сформировать':issues?'Описание готово, осталось проверить '+plural(issues,'замечание','замечания','замечаний'):'Описание готово к формированию')+'</h2><div class="sec">'+(bad?'Под требования не подходит ни одна модель. Вернитесь к заполнению и ослабьте одно из требований.':issues?'Обязательные характеристики заполнены. Замечания ниже правил КТРУ не нарушают: их можно исправить или оставить как есть.':'Обязательные характеристики заполнены, описанию подходят модели '+plural(man,'производителя','производителей','производителей')+'.')+'</div></div></div>';
+ $('cList').innerHTML=all.map(c=>'<div class="ci">'+icon(c.k,22)+'<div><b>'+esc(c.t)+'</b><p>'+esc(c.d)+'</p>'+(c.k!=='ok'?'<div class="row"><button class="btn t sm" data-act="back:'+(c.go||'')+'">'+esc(c.fixLbl||'Исправить')+'</button>'+(c.keep?'<button class="btn sm" data-act="keep:'+c.keep+'">Оставить так</button>':'')+'</div>':'')+'</div></div>').join('');
+ const r=rows();const shownRows=showAll?r:r.slice(0,6);
+ $('cPrev').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0">Так характеристики попадут в извещение</h2><span class="tag">'+plural(r.length,'характеристика','характеристики','характеристик')+'</span></div><div class="tbl"><table class="stack"><thead><tr><th>Характеристика</th><th>Значение</th><th>Ед. изм.</th><th>Тип</th></tr></thead><tbody>'+shownRows.map(x=>'<tr>'+x.map((c,i)=>'<td data-l="'+['Характеристика','Значение','Ед. изм.','Тип'][i]+'"'+(i===3?' class="sec"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(r.length>6?'<button class="btn sm" style="padding-left:0;margin-top:8px" data-act="toggleAll">'+(showAll?'Свернуть':'Показать все '+r.length)+'</button>':'');
+ $('cTotal').innerHTML='<h2>Итог</h2>'+[['Обязательные','17 из 17'],['Конкуренция',list.length?plural(man,'производитель','производителя','производителей'):'нет моделей'],['Замечания',String(ch.filter(c=>c.k==='warn').length)],['Ошибки',bad?'1':'нет']].map(([a,b])=>'<div class="stat"><span>'+a+'</span><b>'+b+'</b></div>').join('')+
+  '<div style="display:grid;gap:8px;margin-top:16px"><button class="btn p w" data-act="make"'+(bad?' disabled':'')+'>Сформировать описание</button><button class="btn b w" data-act="view:edit">Вернуться к заполнению</button></div><p class="note" style="margin:12px 0 0">Описание можно будет изменить до публикации извещения.</p>'}
+function renderDone(){$('dCard').innerHTML=icon('ok',56)+'<h2>Описание сформировано</h2><p class="sec" style="margin:0">Характеристики добавлены в извещение № 2026-0418. Описание можно изменить до публикации извещения.</p><div class="row" style="justify-content:center;margin-top:24px"><button class="btn p" data-act="view:edit">Перейти к извещению</button><button class="btn b" data-act="view:edit">Вернуться к позиции</button></div>'}
+function render(){header();$('v-edit').hidden=view!=='edit';$('v-check').hidden=view!=='check';$('v-done').hidden=view!=='done';$('foot').hidden=view!=='edit';
+ if(view==='edit')renderEdit();else if(view==='check')renderCheck();else renderDone();typo(document.body)}
+function update(fn,scroll){const run=()=>{fn();render();if(scroll)scrollTo(0,0)};
+ if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(run);else run()}
+function go(v){try{history.replaceState(null,'',v==='edit'?location.pathname:'#'+v)}catch(e){}update(()=>{view=v},true)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const [a,x,y]=b.dataset.act.split(':');
+ if(a==='view'){showAll=false;return go(x)}
+ if(a==='make')return go('done');
+ if(a==='go'){if(x==='top')return;const t=x==='fix'?(document.querySelector('#v-edit .warn')||$('s-lin')):$(x);if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth',block:x==='fix'?'center':'start'});return}
+ if(a==='back'){go('edit');setTimeout(()=>{const t=x==='s-other'?$('s-other'):(document.querySelector('#v-edit .warn')||$('s-lin'));if(t&&!t.hidden)t.scrollIntoView({behavior:'smooth',block:'center'})},380);return}
+ if(a==='keep')return update(()=>{if(x==='sens')S.keepSens=true;else S.keepComp=true});
+ if(a==='cmp'){const n=FIELDS.filter(F=>S.lin[F.k]!=null).length+S.feat.length,st=state();$('tmplText').textContent='У вас '+plural(n,'необязательное требование','необязательных требования','необязательных требований')+' к линейному датчику, у других больниц в среднем 4. Вашему описанию подходит '+models(st.list.length)+', у них в среднем 9.';typo($('tmplText'));return}
+ if(a==='toggleOff')return update(()=>{showOff=!showOff});
+ if(a==='toggleAll')return update(()=>{showAll=!showAll});
+ if(a==='keepComp')return update(()=>{S.keepComp=true});
+ if(a==='undo')return update(()=>{if(hist.length)S=hist.pop()});
+ update(()=>{hist.push(clone(S));S.keepComp=false;
+  if(a==='form')S.form=x;
+  else if(a==='lin'){const v=y==='null'?null:(x==='ap'?y:+y);S.lin[x]=S.lin[x]===v?null:v}
+  else if(a==='feat')S.feat=S.feat.includes(x)?S.feat.filter(f=>f!==x):S.feat.concat(x);
+  else if(a==='fix'){const f=state().fx;if(f)f.run()}})});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sens;if(k){const v=e.target.checked;update(()=>{hist.push(clone(S));S.keepSens=false;S.sens[k]=v})}});
+const fromHash=()=>{const h=location.hash.slice(1);view=['check','done'].includes(h)?h:'edit'};
+addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();render();
 }
 </script>
 </body>
